@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Audiodescrição de Imagens</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Audiodescrição de Imagens</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="imagem" accept="image/*" required>
+        <button type="submit">Enviar Imagem</button>
+    </form>
+
+    {% if imagem_url %}
+        <div class="resultado">
+            <img src="/{{ imagem_url }}" alt="Imagem enviada">
+
+            <p id="descricao">{{ descricao }}</p>
+
+            <button onclick="lerDescricao()">Ouvir Audiodescrição</button>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+function lerDescricao() {
+    const texto = document.getElementById("descricao").innerText;
+    const fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = "pt-BR";
+    window.speechSynthesis.speak(fala);
+}
+</script>
+
+</body>
+</html>
+

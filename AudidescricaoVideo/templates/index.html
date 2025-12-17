@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Audiodescrição de Vídeos do YouTube</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Audiodescrição de Vídeos</h1>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Cole o link do YouTube" required>
+        <button type="submit">Gerar Audiodescrição</button>
+    </form>
+
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    {% if descricao %}
+        <p id="descricao">{{ descricao }}</p>
+        <button onclick="lerDescricao()">Ouvir Audiodescrição</button>
+    {% endif %}
+</div>
+
+<script>
+function lerDescricao() {
+    const texto = document.getElementById("descricao").innerText;
+    const fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = "pt-BR";
+    window.speechSynthesis.speak(fala);
+}
+</script>
+
+</body>
+</html>
+
